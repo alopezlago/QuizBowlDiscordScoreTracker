@@ -58,12 +58,13 @@ namespace QuizBowlDiscordScoreTracker
             return true;
         }
 
-        public void Clear()
+        public virtual void Clear()
         {
             lock (this.collectionLock)
             {
                 this.Actions.Clear();
                 this.AlreadyBuzzedPlayerIds.Clear();
+                this.AlreadyScoredTeamIds.Clear();
                 this.BuzzQueue.Clear();
             }
         }

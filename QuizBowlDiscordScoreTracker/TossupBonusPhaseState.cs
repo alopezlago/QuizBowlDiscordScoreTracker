@@ -39,6 +39,12 @@ namespace QuizBowlDiscordScoreTracker
             }
         }
 
+        public override void Clear()
+        {
+            base.Clear();
+            this.bonusScores = null;
+        }
+
         public bool TryScoreBonus(string bonusScore)
         {
             Verify.IsNotNull(bonusScore, nameof(bonusScore));

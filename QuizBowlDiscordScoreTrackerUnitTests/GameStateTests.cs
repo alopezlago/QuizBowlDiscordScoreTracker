@@ -236,6 +236,25 @@ namespace QuizBowlDiscordScoreTrackerUnitTests
         }
 
         [TestMethod]
+        public async Task ClearCurrentRoundDuringBonusResetsTossup()
+        {
+            const ulong id = 1234;
+            GameState gameState = new GameState
+            {
+                Format = Format.CreateTossupBonusesShootout(false)
+            };
+            Assert.IsTrue(await gameState.AddPlayer(id, "Player"));
+            gameState.ScorePlayer(10);
+            Assert.AreEqual(PhaseStage.Bonus, gameState.CurrentStage);
+
+            gameState.ClearCurrentRound();
+
+            Assert.AreEqual(0, (await gameState.GetLastScoringSplits()).Count);
+            Assert.AreEqual(PhaseStage.Tossup, gameState.CurrentStage);
+            Assert.IsTrue(await gameState.AddPlayer(id, "Player"), "The same player should be able to buzz again.");
+        }
+
+        [TestMethod]
         public async Task ClearAllClearsQueueAndReader()
         {
             const ulong id = 1234;
